@@ -7,6 +7,10 @@ nexline a web built for people to know about the brand and  for reporting bugs a
 3. also counts the number of users that have visited the site since it was launched
 
 ## screenshots
+<img width="1280" height="960" alt="WhatsApp Image 2026-11-22 at 03 18 01" src="https://github.com/user-attachments/assets/34ddb3b7-1523-428b-b4f5-90dd3c451fe8" />
+
+
+<img width="540" height="1170" alt="WhatsApp Image 2026-11-22 at 03 28 23" src="https://github.com/user-attachments/assets/3e276e56-d08a-4794-9582-0c9c5317e237" />
 
 
 
