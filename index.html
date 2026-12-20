@@ -537,7 +537,7 @@
 <script>
   // ── CONFIG (loaded from config.js — not committed to GitHub) ──
   const API      = (typeof CONFIG !== 'undefined' && CONFIG.API)      ? CONFIG.API      : '';
-  const ADMIN_PW = (typeof CONFIG !== 'undefined' && CONFIG.ADMIN_PW) ? CONFIG.ADMIN_PW : '';
+  let adminToken = '';
 
   // ── SCROLL REVEAL ──
   const reveals = document.querySelectorAll('.reveal');
@@ -607,15 +607,24 @@
 
   document.getElementById('modal-close').addEventListener('click', () => { modalBg.classList.remove('open'); document.getElementById('admin-pwd').value=''; document.getElementById('login-status').textContent=''; });
 
-  document.getElementById('admin-login-btn').addEventListener('click', () => {
+  document.getElementById('admin-login-btn').addEventListener('click', async () => {
     const pw = document.getElementById('admin-pwd').value;
-    if(pw === ADMIN_PW) {
+    const status = document.getElementById('login-status');
+    try {
+      const r = await fetch(`${API}/api/admin/login`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ password: pw })
+      });
+      if (!r.ok) throw new Error('bad login');
+      const d = await r.json();
+      adminToken = d.token;
       modalBg.classList.remove('open');
-      document.getElementById('admin-pwd').value='';
+      document.getElementById('admin-pwd').value = '';
       openAdminPanel();
-    } else {
-      document.getElementById('login-status').textContent='Incorrect password.';
-      document.getElementById('login-status').className='form-status err';
+    } catch (e) {
+      status.textContent = 'Incorrect password.';
+      status.className = 'form-status err';
     }
   });
   document.getElementById('admin-pwd').addEventListener('keydown', e => { if(e.key==='Enter') document.getElementById('admin-login-btn').click(); });
@@ -639,7 +648,7 @@
 
   async function loadStats() {
     try {
-      const r = await fetch(`${API}/api/admin/stats`, {headers:{'x-admin-pw':ADMIN_PW}});
+      const r = await fetch(`${API}/api/admin/stats`, {headers:{'Authorization':'Bearer ' + adminToken}});
       if (!r.ok) throw new Error(`HTTP ${r.status}`);
       const d = await r.json();
       document.getElementById('st-today').textContent     = d.today     ?? 0;
@@ -655,7 +664,7 @@
 
   async function loadRequests() {
     try {
-      const r = await fetch(`${API}/api/admin/requests`, {headers:{'x-admin-pw':ADMIN_PW}});
+      const r = await fetch(`${API}/api/admin/requests`, {headers:{'Authorization':'Bearer ' + adminToken}});
       if (!r.ok) throw new Error(`HTTP ${r.status}`);
       const data = await r.json();
       renderInbox('requests-list', data, 'request');
@@ -667,7 +676,7 @@
 
   async function loadReports() {
     try {
-      const r = await fetch(`${API}/api/admin/reports`, {headers:{'x-admin-pw':ADMIN_PW}});
+      const r = await fetch(`${API}/api/admin/reports`, {headers:{'Authorization':'Bearer ' + adminToken}});
       if (!r.ok) throw new Error(`HTTP ${r.status}`);
       const data = await r.json();
       renderInbox('reports-list', data, 'report');
