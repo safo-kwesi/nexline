@@ -1,9 +1,12 @@
+# Contributing to nexline
+
 ## Branches
 - `Main`: it holds final releases only. Only Franz merges on it
 - `develop`: it is where finish works are kept. I merge my PRs here
 - Short lived branches are created to work on a specific task.
 
 ## Branch names
+Use a prefix followed by lowercase words joined with dashes:
 - `feature\...` for somrthing new
 - `fix\...` for a fix
 - `docs\...`for documentation
@@ -15,6 +18,7 @@ Examples:
 - `chore/secrets-cleanup`
 
 ## Commits
+Start each message with a type, then a short description. One change per commit
 - `feat: add request form`
 - `fix: stop form sending empty reports`
 - `docs: write README`
