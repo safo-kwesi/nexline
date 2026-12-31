@@ -11,8 +11,8 @@ exact steps someone else can follow, on phone and on pc
 if anything looks different
 
 ## Checklist
--[] Branch is from develop and targets develop
--[] Commits use feat/fix/docs/chore/refactor
--[] No secrets, passwords or real people's data
--[] README updated if behavior changed
--[] I can explain every line in this PR
+-[ ] Branch is from develop and targets develop
+-[ ] Commits use feat/fix/docs/chore/refactor
+-[ ] No secrets, passwords or real people's data
+-[ ] README updated if behavior changed
+-[ ] I can explain every line in this PR
