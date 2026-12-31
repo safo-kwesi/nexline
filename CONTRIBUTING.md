@@ -7,10 +7,10 @@
 
 ## Branch names
 Use a prefix followed by lowercase words joined with dashes:
-- `feature\...` for somrthing new
-- `fix\...` for a fix
-- `docs\...`for documentation
-- `chore\...` for maintenance
+- `feature/...` for somrthing new
+- `fix/...` for a fix
+- `docs/...`for documentation
+- `chore/...` for maintenance
 
 Examples:
 - `fix/sync-live-frontend`
@@ -32,11 +32,12 @@ Start each message with a type, then a short description. One change per commit
 
 ## Staying up to date
 If `develop` has moved on while I work on a branch,I bring it in:
-git switch deevelop
+```
+git switch develop
 git pull
 git switch my-branch
 git merge develop
-
+```
 ## Never
 - Push straight to `main` or `develop`.
 - Commit secrets, passwords or real people's data.
