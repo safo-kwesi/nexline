@@ -14,5 +14,5 @@ if anything looks different
 -[] Branch is from develop and targets develop
 -[] Commits use feat/fix/docs/chore/refactor
 -[] No secrets, passwords or real people's data
--[] README updated if behaviour changed
+-[] README updated if behavior changed
 -[] I can explain every line in this PR
