@@ -1,9 +1,9 @@
 # nexline
-nexline a web built for people to know about the brand and  for reporting bugs and requesting softwares from the nexliiine team
+nexline a website built for people to know about the brand and  for reporting bugs and requesting softwares from the nexline team
 
 ## what it does
-1. let's users report bugs in the any nexline owned software to the team
-2. let's users request free softwares from the team
+1. lets users report bugs in  any nexline owned software to the team
+2. lets users request free softwares from the team
 3. also counts the number of users that have visited the site since it was launched
 
 ## screenshots
@@ -22,8 +22,8 @@ nexline a web built for people to know about the brand and  for reporting bugs a
      `cd nexline-backend`
      `npm install`
 2. copy the .env.example and fill in the values
-3. start the server
-    the backend will be running on prt 3000 default
+3. start the server with `npm start`
+    the backend will be running on port 3000 default
 
 ## FRONTEND
 1. clone the frontend repo
@@ -34,9 +34,8 @@ nexline a web built for people to know about the brand and  for reporting bugs a
 3. Open index.html in your browser 
          
          NOTE
-The Backend only accepts request from the url set to the FRONTEND_ORIGIN in the bacjend's .env 
-so you have to run your own instance of the backend locally for it to work for you.
 
+The backend allows requests from localhost, 127.0.0.1, any *.vercel.app, any*.onrender.com, and the URL set in FROENTEND_ORIGIN in the backends's .env. When running locally, run your own backend instance so the site has an API to talk to.
 
 ## BUILT WITH
 * HTML,CSS,JAVASCRIPT
@@ -44,17 +43,20 @@ so you have to run your own instance of the backend locally for it to work for y
 
 ##  KNOWN LIMITATIONS
 * Render free tier sleeps after some minutes of inactivity;
-  for the backend to stay alive  a browser tab has to be open
-* Admin JWT  Token is stored in sessionstorage-it expires in 8 hours and clears when the tab closes
+  for the backend to stay alive  a browser tab *has to be open
+ * Admin login: the password is sent to /api/admin/login. The server checks it and returns a JWT, which the page keeps in memory and sends as "Authorization: Bearer <token>". It expires after 8 hours and is lost on refresh.
 ## STATUS
 * Live - reports and requests are all being passed properly
 
-## Repo's
-   * Backend Repo - https://github.com/safo-kwesi/nexline-backend.git
-   * Frontend Repo - https://github.com/safo-kwesi/nexline.git
+## Repos
+   * Backend Repo - https://github.com/safo-kwesi/nexline-backend
+   * Frontend Repo - https://github.com/safo-kwesi/nexline
 
 ## Live Site
    https://nexline-ten.vercel.app
 
 ## Author
-   Kwesi - github.com/safo-kwesi
+   Kwesi - https://github.com/safo-kwesi
+
+## Contributing
+See [CONTRIBUTING.md](CONTRIBUTING.md)for how to work on this project
