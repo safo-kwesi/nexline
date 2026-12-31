@@ -1,13 +1,13 @@
 # Contributing to nexline
 
 ## Branches
-- `Main`: it holds final releases only. Only Franz merges on it
-- `develop`: it is where finish works are kept. I merge my PRs here
+- `main`: it holds final releases only. Only Franz merges on it
+- `develop`: it is where finished work is kept. I merge my PRs here
 - Short lived branches are created to work on a specific task.
 
 ## Branch names
 Use a prefix followed by lowercase words joined with dashes:
-- `feature/...` for somrthing new
+- `feature/...` for something new
 - `fix/...` for a fix
 - `docs/...`for documentation
 - `chore/...` for maintenance
@@ -23,12 +23,12 @@ Start each message with a type, then a short description. One change per commit
 - `fix: stop form sending empty reports`
 - `docs: write README`
 - `chore: add gitignore`
-- `refacror: move styles into style.css`
+- `refactor: move styles into style.css`
 
 ## Pull requests
 - Always open the PR into `develop`, never into `main`.
 - Fill in the PR template
-- Keep PRs small, so they are east to review
+- Keep PRs small, so they are easy to review
 
 ## Staying up to date
 If `develop` has moved on while I work on a branch,I bring it in:
