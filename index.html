@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
-  <title>Nexline Technology</title>
+  <title>Nexline - Keep PRs small, so they are easy to review</title>
   <meta name="description" content="Nexline brings sharp technical solutions to real-world problems."/>
   <meta property="og:title" content="Nexline Technology"/>
   <meta property="og:description" content="Technical solutions, engineered to last."/>
@@ -689,14 +689,15 @@
   function renderInbox(id, items, type) {
     const el = document.getElementById(id);
     if(!items.length) { el.innerHTML='<p class="inbox-empty">Nothing here yet.</p>'; return; }
+    const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
     el.innerHTML = items.map(item => `
       <div class="inbox-card">
         <div class="inbox-header">
-          <span class="inbox-name">${item.name}</span>
+          <span class="inbox-name">${esc(item.name)}</span>
           <span class="inbox-badge badge-${type}">${type}</span>
-          <span class="inbox-meta">${item.email} &nbsp;·&nbsp; ${item.category || item.product || ''} &nbsp;·&nbsp; ${new Date(item.createdAt).toLocaleDateString()}</span>
+          <span class="inbox-meta">${esc(item.email)} &nbsp;·&nbsp; ${esc(item.category || item.product)} &nbsp;·&nbsp; ${new Date(item.createdAt).toLocaleDateString()}</span>
         </div>
-        <p class="inbox-msg">${item.message}</p>
+        <p class="inbox-msg">${esc(item.message)}</p>
       </div>
     `).join('');
   }
